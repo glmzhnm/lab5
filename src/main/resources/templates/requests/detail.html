@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="layout.html">
+<head><title>Request Detail</title></head>
+<body>
+<div layout:fragment="content">
+    <h3>Request Detail</h3>
+    <dl class="row">
+        <dt class="col-sm-3">ID</dt><dd class="col-sm-9" th:text="${app.id}"></dd>
+        <dt class="col-sm-3">User</dt><dd class="col-sm-9" th:text="${app.userName}"></dd>
+        <dt class="col-sm-3">Course</dt><dd class="col-sm-9" th:text="${app.courseName}"></dd>
+        <dt class="col-sm-3">Commentary</dt><dd class="col-sm-9" th:text="${app.commentary}"></dd>
+        <dt class="col-sm-3">Phone</dt><dd class="col-sm-9" th:text="${app.phone}"></dd>
+        <dt class="col-sm-3">Operator</dt><dd class="col-sm-9" th:text="${app.operator != null ? app.operator.name : '—'}"></dd>
+        <dt class="col-sm-3">Handled</dt><dd class="col-sm-9" th:text="${app.handled}"></dd>
+    </dl>
+
+    <div th:if="${!app.handled}">
+        <form th:action="@{|/requests/${app.id}/process|}" method="post" style="display:inline">
+            <button class="btn btn-primary" type="submit">Process Request</button>
+        </form>
+        <form th:action="@{|/requests/${app.id}/delete|}" method="post" style="display:inline">
+            <button class="btn btn-danger" type="submit" onclick="return confirm('Delete?')">Delete</button>
+        </form>
+    </div>
+    <div th:if="${app.handled}">
+        <form th:action="@{|/requests/${app.id}/delete|}" method="post" style="display:inline">
+            <button class="btn btn-danger" type="submit" onclick="return confirm('Delete?')">Delete</button>
+        </form>
+    </div>
+
+    <a class="btn btn-secondary" th:href="@{/applications}">Back</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8"/>
+    <title layout:fragment="title">CRM Lab5</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+</head>
+<body class="p-4">
+<div class="container">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-3">
+        <a class="navbar-brand" href="/">CRM Lab5</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/applications}">All</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/requests/new-list}">New</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/requests/processed-list}">Processed</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/requests/new}">Add Request</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/operators}">Operators</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <div layout:fragment="content"></div>
+</div>
+</body>
+</html>

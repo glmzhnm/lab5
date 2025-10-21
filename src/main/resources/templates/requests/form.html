@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="layout.html">
+<head><title>New Request</title></head>
+<body>
+<div layout:fragment="content">
+    <h3>Create Request</h3>
+    <form th:action="@{/requests}" th:object="${request}" method="post">
+        <div class="mb-3">
+            <label class="form-label">User Name</label>
+            <input class="form-control" th:field="*{userName}" required/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Course Name</label>
+            <input class="form-control" th:field="*{courseName}" required/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Commentary</label>
+            <textarea class="form-control" th:field="*{commentary}"></textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input class="form-control" th:field="*{phone}" required/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Operator (optional)</label>
+            <select class="form-select" th:field="*{operator.id}" th:name="operator.id">
+                <option th:each="op : ${operators}" th:value="${op.id}" th:text="${op.name}"></option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Courses (optional)</label>
+            <div th:each="c : ${courses}" class="form-check">
+                <input class="form-check-input" type="checkbox" th:name="courseIds" th:value="${c.id}" id="${'c'+c.id}"/>
+                <label class="form-check-label" th:for="${'c'+c.id}" th:text="${c.title}"></label>
+            </div>
+        </div>
+        <button class="btn btn-success" type="submit">Create</button>
+        <a class="btn btn-secondary" th:href="@{/applications}">Cancel</a>
+    </form>
+</div>
+</body>
+</html>
